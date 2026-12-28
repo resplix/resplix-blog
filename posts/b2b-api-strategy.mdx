@@ -1,0 +1,21 @@
+---
+title: "B2B API Strategy: Resplix as a Data Engine"
+slug: b2b-api-strategy
+category: company
+originalDate: 2026-01-10
+status: draft
+author: Resplix
+summary: "An early company essay about embedding data movement capabilities through APIs."
+---
+
+> **Historical company essay.** This post records an early product direction, not a current API or commercial commitment.
+
+## An embedded data movement interface
+
+Applications often need backup, transfer, and recovery capabilities without building every storage integration themselves. An API could expose those capabilities to another product while keeping configuration and progress observable to the operator.
+
+## Product questions
+
+An embedded service would need clear resource ownership, authentication, tenant boundaries, idempotent job creation, progress reporting, cancellation semantics, and a documented error model. Pricing based on throughput or stored state would also need to reflect actual infrastructure costs and customer value.
+
+This direction should be evaluated against the current open-source tools and the product roadmap before it is presented as an available service.

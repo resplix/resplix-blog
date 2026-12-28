@@ -1,0 +1,21 @@
+---
+title: "The Economics of Data Movement"
+slug: economics-of-data-movement
+category: company
+originalDate: 2026-01-10
+status: draft
+author: Resplix
+summary: "An essay on the engineering and cost tradeoffs behind moving data."
+---
+
+> **Historical draft.** The earlier version made savings and resumability claims without a published workload, pricing model, or reproducible measurement. This revision makes no quantified savings claim.
+
+## Data movement has a cost
+
+Transfers consume network capacity, storage operations, compute, and engineering time. The actual cost depends on provider pricing, region, artifact size, retry behavior, retention, and how often data is read or restored.
+
+## Measure the workload
+
+Useful measurements include bytes transferred, failed and retried work, time to a verified artifact, storage retained, and the cost of a restore rehearsal. Hashing or deduplication can reduce transferred bytes for some workloads, but the benefit depends on data shape and implementation overhead.
+
+Teams should compare complete workflows with reproducible inputs and published assumptions before making cost or performance decisions.

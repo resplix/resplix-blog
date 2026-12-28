@@ -1,0 +1,25 @@
+---
+title: "Mastering the Hash: Content-Addressable Integrity"
+slug: hashing-masterclass
+category: engineering
+originalDate: 2026-01-10
+status: draft
+author: Resplix
+summary: "A practical introduction to using hashes for identity and integrity in data movement."
+---
+
+> **Historical draft.** The original article described a specific Resplix hashing and resumability implementation. Treat those implementation claims as unverified until checked against the current source.
+
+## Identity and integrity
+
+A hash maps an input to a fixed-size digest. Cryptographic hashes are useful for detecting changes and assigning content-derived identifiers; non-cryptographic hashes can be useful in data structures where speed matters and collisions are handled safely. They have different guarantees and should not be substituted for one another.
+
+## Hashes do not provide resumability by themselves
+
+A digest can help a transfer system verify a chunk or compare content. Resuming a transfer also requires durable progress records, a defined chunking strategy, destination state, and recovery rules after interruption. Deduplication requires a correct lookup and collision policy. Those properties must be demonstrated by the implementation.
+
+## Reviewing a data pipeline
+
+When evaluating a pipeline, ask what is hashed, when the digest is computed, whether it is authenticated, how chunk boundaries are selected, and what happens when source content changes. Measure CPU, memory, and network use with reproducible workloads rather than relying on broad throughput claims.
+
+For current implementation details, see the [Resplix hash library](https://github.com/resplix/resplix-hash) and [Storefront](https://github.com/resplix/storefront).

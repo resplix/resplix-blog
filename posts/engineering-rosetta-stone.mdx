@@ -1,0 +1,25 @@
+---
+title: "The Engineering Rosetta Stone: Deciphering System Boundaries"
+slug: engineering-rosetta-stone
+category: engineering
+originalDate: 2026-01-10
+status: draft
+author: Resplix
+summary: "A design essay on identification, isolation, and orchestration in data infrastructure."
+---
+
+> **Historical draft.** The earlier version described a Resplix architecture using content-addressable storage, Bloom filters, Redis, and Temporal. Verify each component and its role before treating this as a description of current systems.
+
+## Identification
+
+Data systems need stable identities for objects, jobs, and progress. Content-derived identifiers can support integrity checks and deduplication, while explicit IDs can represent logical work independent of its bytes. The choice affects retries, compatibility, and observability.
+
+## Isolation
+
+Isolation limits the scope of failures and credentials. A capture process, transfer worker, metadata store, and destination should have clearly defined responsibilities and permissions. Cache structures such as Bloom filters can reduce lookups, but they cannot replace an authoritative state check when a false positive would lose data.
+
+## Orchestration
+
+Long-running work needs durable progress, retry rules, and idempotent effects. An orchestration engine can coordinate jobs, but it does not automatically make data-plane operations safe. The worker and storage protocols must define checkpoints, acknowledgement boundaries, and recovery behavior.
+
+This essay is a framework for examining those boundaries. Consult current project documentation before applying it to a deployment.

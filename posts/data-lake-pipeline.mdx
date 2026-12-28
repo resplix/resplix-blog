@@ -1,0 +1,21 @@
+---
+title: "From Backup to Data Lake Pipeline"
+slug: data-lake-pipeline
+category: engineering
+originalDate: 2026-01-10
+status: draft
+author: Resplix
+summary: "An exploratory essay on where backup artifacts and analytics pipelines meet."
+---
+
+> **Historical draft — product scope requires review.** The previous version implied direct, real-time hydration of BigQuery and Snowflake and described a continuous ingestion product. Those capabilities are not established by this post.
+
+## Backup artifacts and analytics inputs
+
+Backups preserve data for recovery. Analytics pipelines prepare data for querying. Both move data, but their correctness criteria, formats, freshness goals, and destination contracts differ. A verified archive does not automatically form a useful or queryable data lake.
+
+## A possible connection
+
+An ingestion system could expose validated snapshots or change streams to downstream analytics tools. It would need schema handling, ordering, retention, access control, replay semantics, and destination-specific validation. Those requirements should be addressed before describing a backup workflow as zero-ETL or real-time analytics.
+
+This remains an exploration of product direction. See the current database connector pages for the workflows that are documented today.

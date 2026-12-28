@@ -1,0 +1,25 @@
+---
+title: "Distributed Consensus: Orchestrating the Control Plane"
+slug: distributed-consensus
+category: engineering
+originalDate: 2026-01-10
+status: draft
+author: Resplix
+summary: "A historical design essay about consensus, workflow orchestration, and data-plane recovery."
+---
+
+> **Historical draft — architecture claims require review.** The original page stated that Resplix used Raft-backed manifest storage, replicated state across availability zones, and Temporal workflows. This post does not assert that those systems are currently implemented or deployed.
+
+## Coordination and data movement
+
+Moving large artifacts and coordinating shared metadata are different problems. A control plane may need an agreed order for state changes; a data plane needs bounded transfer, integrity checks, and a clear resume point. The design should define what is authoritative when workers fail or messages arrive more than once.
+
+## Consensus is a specific mechanism
+
+Consensus protocols can provide agreement under stated failure assumptions. They do not by themselves ensure that a backup is complete, that a restore is valid, or that an application observes exactly-once effects. Those guarantees depend on the surrounding storage and application protocols.
+
+## Durable workflows
+
+Workflow engines can persist execution history and schedule retries. Activities that mutate external systems still need idempotency, stable identifiers, and carefully chosen acknowledgement boundaries. Validate failure behavior with concrete recovery scenarios.
+
+The current system architecture should be documented from code and deployment configuration before this essay is promoted from draft.
