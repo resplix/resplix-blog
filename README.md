@@ -25,4 +25,4 @@ The `status` field must be changed to `published` only after review. The date a 
 
 Blog prose is licensed under [CC BY 4.0](LICENSE). Any code sample in a post is covered by the same license unless the post says otherwise.
 
-The intended public repository is `https://github.com/resplix/resplix-blog`. This repository stores the canonical MDX; the marketing site links to these source posts until a dedicated blog renderer is deployed.
+The intended public repository is `https://github.com/resplix/resplix-blog`. This repository stores the canonical MDX and builds the static blog served at `https://blog.resplix.com`.

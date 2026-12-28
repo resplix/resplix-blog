@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "resplix-blog",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "blog.resplix.com",
+      "custom_domain": true
+    }
+  ]
+}
