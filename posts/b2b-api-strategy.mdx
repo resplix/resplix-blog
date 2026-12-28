@@ -1,21 +1,25 @@
 ---
-title: "B2B API Strategy: Resplix as a Data Engine"
+title: "B2B API Strategy: Resplix as a Headless Data Engine"
 slug: b2b-api-strategy
-category: company
-originalDate: 2026-01-10
-status: draft
-author: Resplix
-summary: "An early company essay about embedding data movement capabilities through APIs."
+category: Strategic Vision
+author: Infrastructure Visionary
+originalDate: Jan 10, 2026
+status: historical
+summary: "How the early Resplix vision proposed a headless data transit API and usage-based billing."
 ---
 
-> **Historical company essay.** This post records an early product direction, not a current API or commercial commitment.
+<HistoricalNote>
+Originally shown on January 10, 2026. This historical article is preserved in its original wording. It describes an early product strategy, not a currently available API or commercial commitment.
+</HistoricalNote>
 
-## An embedded data movement interface
+<ArticleLead>
+Resplix is scaling beyond a standalone backup tool. We are building the data transit layer that powers other applications.
+</ArticleLead>
 
-Applications often need backup, transfer, and recovery capabilities without building every storage integration themselves. An API could expose those capabilities to another product while keeping configuration and progress observable to the operator.
+## 1. The Embedded Opportunity
 
-## Product questions
+By providing a "Headless" version of our engine, we allow SaaS companies to embed resilient backup features directly into their own products with minimal engineering overhead.
 
-An embedded service would need clear resource ownership, authentication, tenant boundaries, idempotent job creation, progress reporting, cancellation semantics, and a documented error model. Pricing based on throughput or stored state would also need to reflect actual infrastructure costs and customer value.
+## 2. Performance-Based Tiering
 
-This direction should be evaluated against the current open-source tools and the product roadmap before it is presented as an available service.
+Our API enables usage-based billing models based on throughput and hash calculation volume, aligning our incentives with the growth of our B2B partners.

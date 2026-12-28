@@ -6,9 +6,9 @@ Technical writing and company essays from Resplix. Posts are Markdown with YAML 
 
 ## Editorial status
 
-The first eight posts were migrated from the legacy marketing-site documentation route. Their original displayed date is preserved as `originalDate: 2026-01-10`. They are drafts until technical claims are checked against the current source repositories. In particular, the security and consensus posts describe historical design ideas and must not be read as a statement of current deployed architecture.
+The first eight posts preserve the wording and displayed date of the legacy marketing-site articles. They are rendered from MDX through React, including reusable `HistoricalNote`, `ArticleLead`, `Quote`, `ComparisonGrid`, and `InfoCard` components. Their `status` is `historical` so readers can distinguish their original claims from current implementation documentation.
 
-The `status` field must be changed to `published` only after review. The date a post is reviewed or revised belongs in `updatedAt`; do not replace its original date.
+When a historical post is revised, keep the original text and date in its history and record the revision in `updatedAt`. Link current implementation details to the product docs and source repositories.
 
 ## Posts
 

@@ -1,32 +1,25 @@
 ---
 title: "Zero-Trust Architecture: Securing the Backup Pipeline"
 slug: security-architecture
-category: security
-originalDate: 2026-01-10
-status: draft
-author: Resplix
-summary: "A historical design essay about trust boundaries, encryption, and credential handling in data movement systems."
+category: Hardened Infrastructure
+author: Security Engineer
+originalDate: Jan 10, 2026
+status: historical
+summary: "How the original Resplix article described moving data from a private database to the cloud without seeing plaintext."
 ---
 
-> **Historical draft — technical review required.** This article was first shown on the marketing site on January 10, 2026. Its previous version made specific claims about AES-256-GCM, plaintext handling, and hardware-backed secret storage. Those claims have not been verified against the current open-source repositories. This draft describes questions and design goals, not current product guarantees.
+<HistoricalNote>
+Originally shown on January 10, 2026. This historical article is preserved in its original wording. Its claims about encryption, plaintext, credentials, and supported secret stores have not been verified against the current implementation.
+</HistoricalNote>
 
-## Security boundaries in a backup pipeline
+<ArticleLead>
+In a backup service, security isnt an add-on; its the foundation. We operate on a "Trustless" model where your data is an encrypted black box to us.
+</ArticleLead>
 
-A backup pipeline crosses several trust boundaries: the database process, the machine running a capture tool, the network path, the storage provider, and the people or services that can access each system. A useful security design makes those boundaries explicit and states which component can read plaintext, hold credentials, or change an artifact.
+## 1. Edge Encryption (AES-256-GCM)
 
-## Encryption and key ownership
+Data never leaves your Rust worker in plain-text. We use **Authenticated Encryption (GCM)** to ensure that even if the storage bucket is compromised, the attacker only has high-entropy noise.
 
-Encryption at the source can reduce the impact of a storage compromise, but the details matter. The algorithm, nonce generation, authenticated data, key derivation, rotation, recovery, and error behavior all need implementation evidence and operational documentation. The current implementation should be reviewed before describing a particular cipher or claiming that a service never sees plaintext.
+## 2. Secret Management (Native OS)
 
-## Credentials and operating-system storage
-
-Credential handling should identify where secrets are acquired, where they are held in memory, and whether they are persisted. Environment variables, managed identity, OS credential stores, and a secrets manager have different threat models. A design statement is not evidence that a shipped tool integrates with a particular facility.
-
-## Review checklist
-
-- Trace data and key handling through the current source code.
-- Verify the behavior with tests and deployment configuration.
-- Document supported key sources, rotation, and recovery.
-- State limitations alongside security guarantees.
-
-See the current [Storefront documentation](https://docs.resplix.com) and the relevant project repositories for implementation details.
+We leverage hardware-backed storage (Apple Keychain, Windows Credential Manager, or HashiCorp Vault) to store your cloud provider keys. We never store your credentials in our databases.

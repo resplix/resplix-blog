@@ -1,21 +1,29 @@
 ---
-title: "The Economics of Data Movement"
+title: "The Economics of Data Movement: The ROI of Industrial Engineering"
 slug: economics-of-data-movement
-category: company
-originalDate: 2026-01-10
-status: draft
-author: Resplix
-summary: "An essay on the engineering and cost tradeoffs behind moving data."
+category: Strategic Finance
+author: Infrastructure Economist
+originalDate: Jan 10, 2026
+status: historical
+summary: "How the original Resplix article framed transfer failures, local hashing, and cloud egress costs."
 ---
 
-> **Historical draft.** The earlier version made savings and resumability claims without a published workload, pricing model, or reproducible measurement. This revision makes no quantified savings claim.
+<HistoricalNote>
+Originally shown on January 10, 2026. This historical article is preserved in its original wording. Its cost, resumability, and deduplication claims are not supported here by current measurements.
+</HistoricalNote>
 
-## Data movement has a cost
+<ArticleLead>
+In the era of Zettabyte scale, the most expensive operation an engineering team performs isnt compute—its moving the bits.
+</ArticleLead>
 
-Transfers consume network capacity, storage operations, compute, and engineering time. The actual cost depends on provider pricing, region, artifact size, retry behavior, retention, and how often data is read or restored.
+## 1. The Cost of Failure
 
-## Measure the workload
+A failed 1TB transfer usually costs double. Our **Atomic Resumability** ensures you only pay for egress once, regardless of network stability. **This is a mathematical guard for your cloud budget.**
 
-Useful measurements include bytes transferred, failed and retried work, time to a verified artifact, storage retained, and the cost of a restore rehearsal. Hashing or deduplication can reduce transferred bytes for some workloads, but the benefit depends on data shape and implementation overhead.
+## 2. Edge-Hashing vs. Waste
 
-Teams should compare complete workflows with reproducible inputs and published assumptions before making cost or performance decisions.
+Most providers deduplicate after the bits leave your server. Resplix hashes locally. If we have the bits already, we never send them. This saves the egress fee at the source.
+
+<Quote>
+Data is an asset. Movement is a liability. Engineering should minimize the latter to protect the former.
+</Quote>

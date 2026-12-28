@@ -1,25 +1,37 @@
 ---
 title: "Distributed Consensus: Orchestrating the Control Plane"
 slug: distributed-consensus
-category: engineering
-originalDate: 2026-01-10
-status: draft
-author: Resplix
-summary: "A historical design essay about consensus, workflow orchestration, and data-plane recovery."
+category: Distributed Systems
+author: Distributed Systems Architect
+originalDate: Jan 10, 2026
+status: historical
+summary: "How the original Resplix architecture described quorum-replicated state and durable workflow execution."
 ---
 
-> **Historical draft — architecture claims require review.** The original page stated that Resplix used Raft-backed manifest storage, replicated state across availability zones, and Temporal workflows. This post does not assert that those systems are currently implemented or deployed.
+<HistoricalNote>
+Originally shown on January 10, 2026. This historical article is preserved in its original wording. Its Raft, Temporal, availability-zone, and BLAKE3 checkpoint claims are not verified descriptions of the current system.
+</HistoricalNote>
 
-## Coordination and data movement
+<ArticleLead>
+Moving terabytes across regions is an I/O problem; guaranteeing that zero bytes are lost, duplicated, or committed out of order during a node crash is a coordination problem. At Resplix, we do not force a single tool to solve both. Instead, we decouple quorum state consensus from durable workflow orchestration.
+</ArticleLead>
 
-Moving large artifacts and coordinating shared metadata are different problems. A control plane may need an agreed order for state changes; a data plane needs bounded transfer, integrity checks, and a clear resume point. The design should define what is authoritative when workers fail or messages arrive more than once.
+## 1. Raft/Paxos for Manifest Management &amp; State Replication
 
-## Consensus is a specific mechanism
+Data movement is only as reliable as the metadata tracking it. If two workers attempt to advance a snapshot watermark or mutate a DAG manifest simultaneously during a network partition, you get split-brain corruption.
 
-Consensus protocols can provide agreement under stated failure assumptions. They do not by themselves ensure that a backup is complete, that a restore is valid, or that an application observes exactly-once effects. Those guarantees depend on the surrounding storage and application protocols.
+**Linearizable Manifest Commits:** Resplix uses Raft-backed consensus groups to serialize manifest updates, schema transitions, and epoch fencing tokens. A manifest version only becomes visible once a majority quorum (N/2 + 1) commits the log entry.
 
-## Durable workflows
+**Replicated State &amp; Checkpoints:** Storage metadata and WAL replication offsets are replicated across availability zones via consensus-backed state machines. If a primary metadata node fails, an automated leader election promotes an up-to-date follower with zero committed state loss.
 
-Workflow engines can persist execution history and schedule retries. Activities that mutate external systems still need idempotency, stable identifiers, and carefully chosen acknowledgement boundaries. Validate failure behavior with concrete recovery scenarios.
+## 2. Temporal for Durable Workflow Coordination
 
-The current system architecture should be documented from code and deployment configuration before this essay is promoted from draft.
+While Raft/Paxos guards the state, Temporal orchestrates the work. Long-running backup and CDC pipelines span minutes or hours and routinely encounter transient network drops, OOM kills, and spot-instance preemptions.
+
+**Deterministic Replay:** Temporal tracks workflow execution as an append-only event history. If a data-plane worker in us-east-1 dies mid-transfer, another worker picks up the task from the global queue, replays the history up to the last acknowledged activity heartbeat, and resumes streaming from the last verified BLAKE3 checkpoint.
+
+**Stateless Worker Pools:** Because progress lives in Temporal's durable history and chunk manifests live in our Raft-replicated metadata store, Rust data-plane workers remain completely stateless and horizontally replaceable across zones.
+
+<Quote>
+Consensus guarantees that our source of truth never diverges; durable orchestration guarantees that our pipelines always converge.
+</Quote>

@@ -1,21 +1,25 @@
 ---
 title: "The Vision Manifesto: Reliability as a Product"
 slug: vision-manifesto
-category: company
-originalDate: 2026-01-10
-status: draft
-author: Resplix
-summary: "A company essay about correctness, integrity, and dependable data movement."
+category: Corporate Philosophy
+author: Chief Architecture Officer
+originalDate: Jan 10, 2026
+status: historical
+summary: "Why the original Resplix vision described a deterministic data plane for global data movement."
 ---
 
-> **Historical company essay.** This post is a statement of engineering values, not a list of current product guarantees.
+<HistoricalNote>
+Originally shown on January 10, 2026. This historical article is preserved in its original wording. It records the original company vision rather than verified current product guarantees.
+</HistoricalNote>
 
-## Correctness before claims
+<ArticleLead>
+Resplix doesnt just move bits; we guarantee their existence. This is our commitment to correctness, integrity, and durable engineering.
+</ArticleLead>
 
-Data movement systems should make their integrity checks, durable state, and failure behavior understandable. Choosing a language, hash, or workflow engine does not prove correctness; the protocol and its implementation need to be reviewed and tested.
+## Correctness Over Convenience
 
-## Reliability as a practice
+We choose Rust, Hashing, and Temporal not because they are easy, but because they are right. Our architecture is welded for integrity-accountable for every byte.
 
-Reliability comes from explicit contracts: what is acknowledged, what is persisted, what can be retried, and how a restore is verified. Those contracts should be visible to users and reflected in operational guidance.
+## The Data Movement Nucleus
 
-Resplix’s projects are at different stages of maturity. Their current status and capabilities belong in the project documentation and source repositories.
+What started as a backup tool is now the engine for global data mobility. Speed is a feature. Correctness is the product. Integrity is the promise. Most backup tools optimize for speed. We optimize for the guarantee that your data exists-verifiably, atomically, forever.
