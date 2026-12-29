@@ -31,7 +31,7 @@ When building Resplix, we faced a dilemma: how do we verify billions of chunks w
 
 ## Resumability: The "Immutable" Promise
 
-By hashing data at the source-your server-we create a **Manifest of Intent**. If a 500GB stream breaks at 92%, we dont restart. We re-hash the local block, check the cloud manifest, and pick up exactly where we left off. ** Resumability isnt a feature; its a mathematical guarantee.**
+By hashing data at the source-your server-we create a **Manifest of Intent**. If a 500GB stream breaks at 92%, we dont restart. We re-hash the local block, check the cloud manifest, and pick up exactly where we left off. **Resumability isnt a feature; its a mathematical guarantee.**
 
 <Quote>
 The most expensive byte is the one you move twice. The second most expensive? The one you lose forever. Hashing ensures every byte moves once, and only once.
